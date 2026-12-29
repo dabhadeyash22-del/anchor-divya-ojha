@@ -822,8 +822,10 @@
 /* Responsive Portfolio Panel Grid + better cover crop */
 .t .t-bg{background-position:center 15%!important}
 .pnl .mo{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important;gap:1rem!important}
-.pnl .mo figure{width:100%!important;max-width:none!important}
-.pnl .mo img,.pnl .mo video{width:100%!important;height:auto!important;display:block}
+.pnl .mo figure{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+.pnl .mo figure.gal{display:block!important;grid-template-columns:none!important;grid-auto-rows:auto!important;aspect-ratio:4/5!important;border-radius:16px!important;overflow:hidden!important;background:#120509!important;cursor:zoom-in!important;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.pnl .mo figure.gal img{width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center 18%!important;display:block!important;grid-column:auto!important;grid-row:auto!important}
+.pnl .mo video{width:100%!important;height:auto!important;display:block!important;aspect-ratio:9/16!important;object-fit:cover!important;border-radius:14px!important;background:#120509!important}
 /* Fix Add Moment cramped button */
 #x_ob{white-space:nowrap!important}
 @media(max-width:520px){#fmt .two{display:flex!important;flex-direction:column!important;gap:.6rem!important}#fmt .two input,#fmt .two button{width:100%!important}}
