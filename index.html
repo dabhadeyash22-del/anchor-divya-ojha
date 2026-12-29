@@ -475,7 +475,7 @@
   let R=T-used;for(let i=0;i<20&&R>.5;i++){const e=K.filter(s=>s.m<s.mx),W=e.reduce((a,s)=>a+s.a,0);let gv=0;e.forEach(s=>{const d=Math.min(s.mx-s.m,R*s.a/W);s.m+=d;gv+=d});R-=gv}
   K.forEach(s=>s.m=Math.round(s.m/5)*5);const fx=K.find(s=>s.mx>=INF)||K.reduce((a,s)=>s.m>a.m?s:a);fx.m+=T-K.reduce((a,s)=>a+s.m,0);
   let t=S0;const ng=K.filter(s=>s.g).length;
-  $('#po').innerHTML=`<p class="open">\u201c${o.q}\u201d</p><p class="sm"><b>${HR} hours</b> \u00b7 ${clk(S0)} to ${clk(S0+T)} \u00b7 around ${g} guests \u00b7 ${ng} crowd game${ng==1?'':'s'}</p>`+K.map((s,i)=>{const h=t;t+=s.m;return`<div class="st ${s.g?'game':''}" style="animation-delay:${i*.07}s"><b>${clk(h)}</b><div>${s.n}<br><small style="opacity:.6">${s.m} min</small></div></div>`}).join('')+(D.length?`<p class="dn">In ${HR} hours, these are left out: ${D.map(s=>s.n.toLowerCase()).join(', ')}. Add hours to bring them back.</p>`:'')+`<div class="sg"><div><small>Signature moment</small>${SG[n][0]}</div><div><small>Crowd game</small>${SG[n][1]}</div></div><p style="margin-top:1rem;opacity:.75">${T} minutes of suggested event flow for guidance.</p><p style="margin:.75rem 0 1rem;font-size:.86rem;opacity:.85;line-height:1.45;border-left:3px solid var(--gold);padding:.55rem .8rem;background:rgba(255,255,255,.05);border-radius:0 8px 8px 0">These suggestions are for guidance and planning purposes only. They are not confirmed bookings, availability, or guaranteed event arrangements. Please contact Anchor Divya Ojha for verified details and final confirmation.</p><a class="btn g" target="_blank" rel="noopener noreferrer" href="https://wa.me/${NO}?text=${encodeURIComponent(`Hi Divya! I'd like to enquire about my suggested ${n} plan (${HR} hours from ${clk(S0)}, around ${g} guests, vibe: ${$('#pv').value||'open'}):\n`+(()=>{let c=S0;return K.map(s=>{const r=`${clk(c)} ${s.n} (${s.m} min)`;c+=s.m;return r}).join('\n')})())}">Enquire on WhatsApp</a> <button class="btn" id="usepl" type="button" data-n="${n}" data-g="${g}" data-h="${HR}">Use in my enquiry</button>`};
+  $('#po').innerHTML=`<p class="open">\u201c${o.q}\u201d</p><p class="sm"><b>${HR} hours</b> \u00b7 ${clk(S0)} to ${clk(S0+T)} \u00b7 around ${g} guests \u00b7 ${ng} crowd game${ng==1?'':'s'}</p>`+K.map((s,i)=>{const h=t;t+=s.m;return`<div class="st ${s.g?'game':''}" style="animation-delay:${i*.07}s"><b>${clk(h)}</b><div>${s.n}<br><small style="opacity:.6">${s.m} min</small></div></div>`}).join('')+(D.length?`<p class="dn">In ${HR} hours, these are left out: ${D.map(s=>s.n.toLowerCase()).join(', ')}. Add hours to bring them back.</p>`:'')+`<div class="sg"><div><small>Signature moment</small>${SG[n][0]}</div><div><small>Crowd game</small>${SG[n][1]}</div></div><p style="margin-top:1rem;opacity:.75">${T} minutes of suggested event flow for guidance.</p><a class="btn g" target="_blank" rel="noopener noreferrer" href="https://wa.me/${NO}?text=${encodeURIComponent(`Hi Divya! I'd like to enquire about my suggested ${n} plan (${HR} hours from ${clk(S0)}, around ${g} guests, vibe: ${$('#pv').value||'open'}):\n`+(()=>{let c=S0;return K.map(s=>{const r=`${clk(c)} ${s.n} (${s.m} min)`;c+=s.m;return r}).join('\n')})())}">Enquire on WhatsApp</a> <button class="btn" id="usepl" style="border-color:rgba(255,255,255,.55);color:#fff" type="button" data-n="${n}" data-g="${g}" data-h="${HR}">Use in my enquiry</button>`};
   /* games */
   /* portfolio */
   const pg2=$('#pg2');pg2.innerHTML=CAT.map(c=>`<button class="t" data-g="${c[2]}" data-n="${c[1]}" aria-expanded="false" style="background:linear-gradient(150deg,${c[4]})"><span>${ic(NI[c[1]],30)}</span><h3>${c[1]}</h3><p>${PF[c[1]].tag}</p><i class="pl">+</i></button>`).join('');
@@ -786,5 +786,233 @@
   addEventListener('hashchange',route);addEventListener('keydown',e=>{if(e.key=='Escape'&&H.classList.contains('on'))location.hash='#top'});route();
   })();
   </script>
- </body>
+ 
+<style id="ux-pro-css">
+/* ===== Mobile QA Fixes ===== */
+@media(max-width:768px){
+  body{padding-bottom:74px!important}
+  .dock{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;flex-direction:row!important;justify-content:space-around!important;align-items:center!important;background:rgba(26,7,13,.94)!important;backdrop-filter:blur(12px)!important;padding:.45rem .6rem calc(.45rem + env(safe-area-inset-bottom,0px))!important;border-top:1px solid rgba(211,162,79,.32)!important;gap:.4rem!important;z-index:250!important;transform:none!important}
+  .dock a{width:auto!important;height:44px!important;flex:1!important;border-radius:12px!important;padding:0 .5rem!important;flex-direction:row!important;gap:.35rem!important;box-shadow:none!important}
+  .dock a b{display:inline!important;font-size:.78rem!important;font-weight:500!important;position:static!important;opacity:1!important;transform:none!important;background:none!important;padding:0!important}
+  .up{bottom:84px!important;right:.8rem!important;width:40px!important;height:40px!important}
+  #lk a{min-height:44px!important;display:flex!important;align-items:center!important}
+  .chip,.vq .chip{min-height:40px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+  footer a{display:inline-flex!important;align-items:center!important;min-height:36px!important}
+  .two{grid-template-columns:1fr!important}
+}
+/* Responsive Portfolio Panel Grid + better cover crop */
+.t .t-bg{background-position:center 15%!important}
+.pnl .mo{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important;gap:1rem!important}
+.pnl .mo figure{width:100%!important;max-width:none!important}
+.pnl .mo img,.pnl .mo video{width:100%!important;height:auto!important;display:block}
+/* Fix Add Moment cramped button */
+#x_ob{white-space:nowrap!important}
+@media(max-width:520px){#fmt .two{display:flex!important;flex-direction:column!important;gap:.6rem!important}#fmt .two input,#fmt .two button{width:100%!important}}
+
+/* ===== 1. Tab Pill Glide ===== */
+.ux-glide-wrap{position:relative!important;display:inline-flex!important;flex-wrap:wrap;gap:.45rem;align-items:center}
+.ux-pill{position:absolute;top:0;left:0;border-radius:999px;background:var(--gold);pointer-events:none;z-index:0;transition:transform .34s cubic-bezier(.22,1,.36,1),width .34s cubic-bezier(.22,1,.36,1),height .34s cubic-bezier(.22,1,.36,1),opacity .2s;box-shadow:0 6px 18px rgba(211,162,79,.32)}
+.ux-glide-wrap .chip{position:relative;z-index:1;transition:color .25s ease,border-color .25s ease}
+.ux-glide-wrap .chip[aria-pressed="true"]{color:#1d070c!important;background:transparent!important;border-color:transparent!important;font-weight:600}
+
+/* ===== 2. Toggle Squash ===== */
+@keyframes uxSquash{0%{transform:scale(1)}32%{transform:scale(.84,1.14)}64%{transform:scale(1.12,.9)}100%{transform:scale(1)}}
+.ux-squash{animation:uxSquash .4s cubic-bezier(.34,1.56,.64,1)}
+
+/* ===== 3. Origin-Aware Menu ===== */
+@media(max-width:860px){
+  #lk{transform-origin:top right!important;transition:opacity .28s ease,transform .32s cubic-bezier(.22,1,.36,1)!important}
+  #lk:not(.open){opacity:0;transform:scale(.88) translateY(-8px);pointer-events:none}
+  #lk.open{opacity:1;transform:scale(1) translateY(0);pointer-events:auto}
+}
+
+/* ===== 4. Search Expand ===== */
+.ux-search-bar{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.25rem;transition:width .38s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .25s;width:44px;overflow:hidden;vertical-align:middle;margin-left:.6rem}
+.ux-search-bar.open{width:min(260px,100%);border-color:var(--gold);box-shadow:0 0 0 3px rgba(211,162,79,.16);padding-right:.75rem}
+.ux-search-bar button{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;flex:0 0 34px;padding:0}
+.ux-search-bar input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:400 .92rem var(--b);opacity:0;transition:opacity .2s}
+.ux-search-bar.open input{opacity:1}
+.ux-search-bar input::placeholder{color:rgba(255,255,255,.58)}
+.ux-work-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:1.2rem}
+
+/* ===== 5. Magnetic Button ===== */
+.ux-mag{transition:transform .22s cubic-bezier(.22,1,.36,1);will-change:transform}
+
+/* ===== 6. Button to Progress ===== */
+.ux-prog{position:relative;overflow:hidden;pointer-events:none}
+.ux-prog::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.15),rgba(255,255,255,.42),rgba(255,255,255,.15));transform:translateX(-100%);animation:uxProgFill .58s ease-out forwards}
+@keyframes uxProgFill{to{transform:translateX(0)}}
+
+/* ===== 7. Skeleton Handoff ===== */
+.ux-skel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:1rem}
+.ux-skel{border-radius:14px;height:180px;background:linear-gradient(90deg,rgba(255,255,255,.06) 25%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.06) 75%);background-size:200% 100%;animation:uxShimmer 1s linear infinite}
+.ux-skel-line{height:16px;border-radius:8px;margin:.6rem 0;background:linear-gradient(90deg,rgba(255,255,255,.07) 25%,rgba(255,255,255,.18) 50%,rgba(255,255,255,.07) 75%);background-size:200% 100%;animation:uxShimmer 1s linear infinite}
+@keyframes uxShimmer{to{background-position:-200% 0}}
+.ux-fadein{animation:uxFadeIn .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes uxFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ===== 8. Velocity Tilt ===== */
+.ux-tilt{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease;transform-style:preserve-3d;will-change:transform}
+.ux-tilt:hover{box-shadow:0 22px 48px rgba(0,0,0,.32)}
+
+/* ===== 9. Hold to Confirm ===== */
+.ux-hold-row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:.8rem}
+.ux-hold{position:relative;overflow:hidden;border:1px solid rgba(211,162,79,.65);background:transparent;color:#fbf3ee;border-radius:999px;padding:.58rem 1.25rem;font:500 .88rem var(--b);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.ux-hold i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,rgba(211,162,79,.35),rgba(211,162,79,.75));z-index:0;pointer-events:none}
+.ux-hold span{position:relative;z-index:1}
+.ux-hold.done{border-color:#5bd18a;color:#d6ffe7}
+
+/* ===== 10. Liquid Heart ===== */
+.ux-heart{display:inline-flex;align-items:center;gap:.45rem;border:1px solid rgba(211,162,79,.45);background:rgba(26,7,13,.6);backdrop-filter:blur(8px);color:#fbf3ee;border-radius:999px;padding:.45rem .95rem;cursor:pointer;font:500 .86rem var(--b);transition:transform .2s,border-color .2s;position:relative;overflow:visible}
+.ux-heart:hover{border-color:var(--gold)}
+.ux-heart svg{width:20px;height:20px;overflow:visible}
+.ux-heart .hb{fill:transparent;stroke:#f0be6e;stroke-width:2;transition:fill .3s ease,stroke .3s ease}
+.ux-heart.liked{border-color:#ff5b7f}
+.ux-heart.liked .hb{fill:#ff4b72;stroke:#ff4b72;animation:uxPop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes uxPop{0%{transform:scale(1)}40%{transform:scale(1.38)}100%{transform:scale(1)}}
+.ux-spark{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;left:22px;top:50%;animation:uxBurst .65s ease-out forwards}
+@keyframes uxBurst{to{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}
+
+@media(prefers-reduced-motion:reduce){
+  .ux-pill,.ux-search-bar,.ux-mag,.ux-tilt,.ux-fadein,.ux-squash,.ux-skel,.ux-skel-line,.ux-heart.liked .hb{animation:none!important;transition:none!important}
+}
+</style>
+
+<script id="ux-pro-js">
+(()=>{
+  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const fine=matchMedia('(pointer:fine)').matches;
+
+  /* 1. Tab Pill Glide */
+  function attachGlide(sel){
+    const row=document.querySelector(sel);if(!row)return;
+    row.classList.add('ux-glide-wrap');
+    const pill=document.createElement('span');pill.className='ux-pill';pill.setAttribute('aria-hidden','true');row.prepend(pill);
+    const move=()=>{const act=row.querySelector('.chip[aria-pressed="true"]')||row.querySelector('.chip');if(!act)return;
+      pill.style.width=act.offsetWidth+'px';pill.style.height=act.offsetHeight+'px';
+      pill.style.transform=`translate(${act.offsetLeft}px,${act.offsetTop}px)`};
+    row.addEventListener('click',e=>{if(e.target.closest('.chip'))requestAnimationFrame(move)});
+    addEventListener('resize',move,{passive:true});
+    setTimeout(move,120);setTimeout(move,600);
+  }
+  attachGlide('#pf2');attachGlide('#bmode');
+
+  /* 2. Toggle Squash */
+  document.addEventListener('click',e=>{
+    const el=e.target.closest('#th,#mb,#sz button,#hz button,.ux-heart');if(!el||RM)return;
+    el.classList.remove('ux-squash');void el.offsetWidth;el.classList.add('ux-squash');
+  });
+
+  /* 3. Origin-Aware Menu label toggle (Menu <-> Close) */
+  const mb=document.getElementById('mb'),lk=document.getElementById('lk');
+  if(mb&&lk){
+    const sync=()=>mb.textContent=lk.classList.contains('open')?'Close':'Menu';
+    new MutationObserver(sync).observe(lk,{attributes:true,attributeFilter:['class']});
+    sync();
+  }
+
+  /* 4. Search Expand inside Portfolio */
+  const pf2=document.getElementById('pf2'),pg2=document.getElementById('pg2');
+  if(pf2&&pg2){
+    const wrap=document.createElement('div');wrap.className='ux-work-tools';
+    pf2.parentNode.insertBefore(wrap,pf2);wrap.appendChild(pf2);
+    const bar=document.createElement('div');bar.className='ux-search-bar';
+    bar.innerHTML='<button type="button" aria-label="Search events"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input type="search" placeholder="Search event or moment..." aria-label="Search portfolio events">';
+    wrap.appendChild(bar);
+    const btn=bar.querySelector('button'),inp=bar.querySelector('input');
+    btn.onclick=()=>{const open=bar.classList.toggle('open');if(open)setTimeout(()=>inp.focus(),150);else{inp.value='';filter('')}};
+    const filter=q=>{q=q.trim().toLowerCase();pg2.querySelectorAll('.t').forEach(t=>{const txt=t.textContent.toLowerCase();t.hidden=q?!txt.includes(q):false})};
+    inp.oninput=()=>filter(inp.value);
+    inp.onkeydown=e=>{if(e.key==='Escape'){bar.classList.remove('open');inp.value='';filter('')}};
+  }
+
+  /* 5. Magnetic Buttons (desktop fine pointer only) */
+  if(fine&&!RM){
+    document.querySelectorAll('.hero .btn,.dock .wp,#pb').forEach(b=>b.classList.add('ux-mag'));
+    document.addEventListener('pointermove',e=>{
+      document.querySelectorAll('.ux-mag').forEach(b=>{
+        const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+        const dx=e.clientX-cx,dy=e.clientY-cy,dist=Math.hypot(dx,dy);
+        if(dist<90){b.style.transform=`translate(${dx*.16}px,${dy*.18}px)`}
+        else if(b.style.transform){b.style.transform=''}
+      });
+    },{passive:true});
+  }
+
+  /* 6 + 7. Button-to-Progress + Skeleton Handoff for Event Planning Assistant */
+  const pb=document.getElementById('pb'),po=document.getElementById('po');
+  if(pb&&po&&!RM){
+    const origClick=pb.onclick;
+    pb.onclick=function(ev){
+      if(!document.getElementById('pe').value||!document.querySelector('#sz .on')||!document.querySelector('#hz .on')||!document.getElementById('pst').value){if(origClick)origClick.call(this,ev);return}
+      const label=pb.textContent;pb.classList.add('ux-prog');pb.textContent='Building suggestions…';
+      po.innerHTML='<div class="ux-skel-line" style="width:60%"></div><div class="ux-skel-line" style="width:40%"></div><div class="ux-skel-line" style="width:92%;height:42px"></div><div class="ux-skel-line" style="width:88%;height:42px"></div><div class="ux-skel-line" style="width:82%;height:42px"></div>';
+      setTimeout(()=>{
+        pb.classList.remove('ux-prog');pb.textContent=label;
+        if(origClick)origClick.call(this,ev);
+        po.classList.remove('ux-fadein');void po.offsetWidth;po.classList.add('ux-fadein');
+      },560);
+    };
+  }
+
+  /* 7b. Skeleton Handoff on Portfolio panel open */
+  const pnl=document.getElementById('pnl');
+  if(pnl&&pg2&&!RM){
+    pg2.addEventListener('click',e=>{
+      if(!e.target.closest('.t'))return;
+      setTimeout(()=>{pnl.classList.remove('ux-fadein');void pnl.offsetWidth;pnl.classList.add('ux-fadein')},10);
+    });
+  }
+
+  /* 8. Velocity Tilt on Portfolio & Format cards */
+  if(fine&&!RM){
+    const bindTilt=el=>{
+      if(el.dataset.uxT)return;el.dataset.uxT='1';el.classList.add('ux-tilt');
+      el.addEventListener('pointermove',e=>{
+        const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+        el.style.transform=`perspective(900px) rotateX(${(-py*6).toFixed(2)}deg) rotateY(${(px*7).toFixed(2)}deg) translateY(-3px)`;
+      });
+      el.addEventListener('pointerleave',()=>{el.style.transform=''});
+    };
+    setTimeout(()=>document.querySelectorAll('.t,.fc').forEach(bindTilt),200);
+  }
+
+  /* 9. Hold-to-Confirm Reset inside Event Planning Assistant */
+  const pf=document.getElementById('pf');
+  if(pf){
+    const row=document.createElement('div');row.className='ux-hold-row';
+    const hb=document.createElement('button');hb.type='button';hb.className='ux-hold';hb.innerHTML='<i></i><span>Hold to reset planner</span>';
+    row.appendChild(hb);pf.appendChild(row);
+    const bar=hb.querySelector('i'),lbl=hb.querySelector('span');
+    let raf=0,st=0;const DUR=850;
+    const stop=()=>{cancelAnimationFrame(raf);st=0;if(!hb.classList.contains('done')){bar.style.width='0%';lbl.textContent='Hold to reset planner'}};
+    const tick=now=>{if(!st)st=now;const p=Math.min(1,(now-st)/DUR);bar.style.width=(p*100)+'%';
+      if(p>=1){hb.classList.add('done');lbl.textContent='Planner reset ✓';if(typeof resetPl==='function')resetPl();else{pf.reset();document.querySelectorAll('#sz button,#hz button').forEach(x=>x.classList.remove('on'));po.innerHTML='<p style="opacity:.7">Your suggested event plan appears here.</p>'}setTimeout(()=>{hb.classList.remove('done');stop()},1200)}
+      else raf=requestAnimationFrame(tick)};
+    hb.addEventListener('pointerdown',e=>{e.preventDefault();hb.classList.remove('done');lbl.textContent='Keep holding…';raf=requestAnimationFrame(tick)});
+    ['pointerup','pointerleave','pointercancel'].forEach(ev=>hb.addEventListener(ev,stop));
+  }
+
+  /* 10. Liquid Heart (Showreel Favorite with burst particles) */
+  const reel=document.getElementById('showreel');
+  if(reel){
+    const w=reel.querySelector('.w');
+    const holder=document.createElement('div');holder.style.marginTop='1.1rem';
+    let liked=false,cnt=128;
+    try{liked=localStorage.getItem('do-reel-like')==='1';cnt=+(localStorage.getItem('do-reel-cnt')||128)}catch(e){}
+    const hb=document.createElement('button');hb.type='button';hb.className='ux-heart'+(liked?' liked':'');
+    hb.setAttribute('aria-pressed',liked);hb.setAttribute('aria-label','Love this showreel');
+    hb.innerHTML=`<svg viewBox="0 0 24 24"><path class="hb" d="M12 21s-7.2-4.6-9.5-8.9C.7 8.4 2.8 4.8 6.5 4.8c2 0 3.7 1 5.5 3.1 1.8-2.1 3.5-3.1 5.5-3.1 3.7 0 5.8 3.6 4 7.3C19.2 16.4 12 21 12 21z"/></svg><span class="hc">${liked?'Loved!':'Love this reel'}</span>`;
+    hb.onclick=()=>{
+      liked=!liked;hb.classList.toggle('liked',liked);hb.setAttribute('aria-pressed',liked);
+      hb.querySelector('.hc').textContent=liked?'Loved!':'Love this reel';
+      try{localStorage.setItem('do-reel-like',liked?'1':'0')}catch(e){}
+      if(liked&&!RM){const cols=['#ff4b72','#f0be6e','#fff','#ff8fa6'];for(let i=0;i<8;i++){const sp=document.createElement('span');sp.className='ux-spark';const a=(Math.PI*2*i)/8;sp.style.setProperty('--tx',Math.cos(a)*28+'px');sp.style.setProperty('--ty',Math.sin(a)*28+'px');sp.style.background=cols[i%4];hb.appendChild(sp);setTimeout(()=>sp.remove(),700)}}
+    };
+    holder.appendChild(hb);w.appendChild(holder);
+  }
+})();
+</script>
+
+</body>
 </html>
