@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dabhadeyash22-del.github.io/HOST-SITE/sitemap.xml
